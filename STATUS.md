@@ -83,9 +83,9 @@ in this session, no library, no network requests, no copied game code).
 
 ## Repo
 - URL: https://github.com/rismzz/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01
-- Code commit: `CODE_SHA_PLACEHOLDER` (the game + entry program; this
-  STATUS.md is committed on top of it — the submitted commit is the final
-  HEAD, which the main agent reads from the repo at submit time)
+- Code commit: `c7a090e99fd78ff9f8ef8dab9d7b13bdf755b816` (the game + entry
+  program; this STATUS.md is committed on top of it — the submitted commit
+  is the final HEAD, which the main agent reads from the repo at submit time)
 - About verified via `gh repo view`: PUBLIC, homepage
   https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01,
   topic makefun.
@@ -94,9 +94,48 @@ in this session, no library, no network requests, no copied game code).
 - Prize: $100 total (1st $30, top ~9+ paid). max_per_day: 5 submissions.
 - Entries close: 2026-12-06T20:00:00Z (= 7 Des 2026 03:00 WIB).
 - Blind round 1 cutoff: 2026-12-04T03:46:48Z (= 4 Des 2026 10:46 WIB).
-- Bundle location: `BUNDLE_PLACEHOLDER`
+- Bundle location: `~/workspace/makefun/bundles/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01-v1.tar.gz`
+  (11,430,750 bytes, sha256 `a72b9467e5de3bdc9c20ff88ff7f37184e51f0dfefbe74b4b2f3e8122de9f0a1`)
 
 ## Bundle + kit check
-- BUNDLE_CHECK_PLACEHOLDER
+- Bundle v1 built from a FRESH kit (downloaded 3 Des ~03:40 WIB): 4 Muse
+  app sessions (builder 22d957ed + parent 268a11e7 + 8f3220a8 + e2b54529),
+  `--parent-session` 87f320fc, `--system-prompt`
+  `~/workspace/system/system_prompt.md` (uploaded), `--prompt-file`
+  `~/workspace/makefun/bundles/prompt-cron-body.txt` (origin scheduled),
+  `--harness muse-app --provider meta --model muse-spark-1.3 --effort
+  default --mcp none`. First bundle attempt failed on the run record
+  (earliest session opens with no user message) — fixed with the
+  prompt-file, the same fix as the arcade entry.
+- Kit check with bundle v1 (`node cli/makefun.mjs check --repo .
+  --transcripts bundle-v1.tar.gz`): **13 passed, 1 failed, 5 skipped,
+  5 checked at submission.** Pass: competition_open, snapshot (25 files,
+  468,828 bytes), license_osi MIT, entrypoint node22,
+  transcripts_present (4 sessions), transcripts_recorded,
+  thinking_wellformed (216 messages), thinking_in_window (202
+  timestamps), thinking_reproduces **78.1%** (886/1133 authored, 0
+  pasted), thinking_turns (78), thinking_revised (main.ts from 2
+  messages), **transcripts_run_record PASS** (scheduled prompt, system
+  prompt uploaded, instruction files collected, no MCP),
+  thinking_own_work (0 lines from other entries/downloads). Skip:
+  strategy_note, committed_secret, thinking_committed (entry not signed),
+  thinking_on_task, thinking_fresh. Checked at submission: repo_public,
+  repo_owner, repo_created_after_open, commit_in_repo,
+  duplicate_snapshot — all independently verified: repo PUBLIC + About
+  correct, owner.json committed in HEAD, repo created 2026-12-02T20:41:38Z
+  (after open 19:40:12Z), HEAD c7a090e pushed.
+- **ONLY failure: thinking_priced** (0 usage rows on the 4 sessions).
+  My subagent usage row is written only once this run completes, so the
+  MAIN AGENT must re-bundle with --muse-usage after this turn ends:
+  run the SELECT from the check's fix text with agent_ids
+  22d957ed-19c2-48d4-9d94-74ebc1eb6245, 268a11e7-d610-4892-9bde-cd2d2a0d4270,
+  8f3220a8-744a-4c2f-9e0a-b392b1894ff1, e2b54529-28e2-4841-91ca-694d80f5a0f6,
+  write rows unchanged to a file, bundle again with --muse-usage <file>
+  (same kit, same flags), re-check, then submit. Nothing needs rebuilding.
+- CATATAN UNTUK AGEN UTAMA SAAT SUBMIT: hadiah bounty ini di-escrow
+  on-chain, jadi submit HARUS menandatangani entry message dengan wallet
+  akun (`submit --keypair` / signer yang tersimpan) — kalau tidak,
+  thinking_committed gagal di sisi site. Jangan submit tanpa tanda tangan
+  (preseden arcade entry).
 
 ## SIAP SUBMIT — menunggu agen utama
